@@ -1,0 +1,7 @@
+{
+  "name": "Meeting Minutes Assistant",
+  "description": "An intelligent assistant for executive assistants to format raw meeting minutes into a professional template, with an interactive chat for revisions and final PDF export.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

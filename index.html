@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Minutes Assistant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=OpenDyslexic&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Verdana', 'sans-serif'],
+              dyslexic: ['OpenDyslexic', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.7.1/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <script src="https://unpkg.com/html-docx-js/dist/html-docx.js"></script>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://unpkg.com/jwt-decode/build/jwt-decode.js"></script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0"
+  }
+}
+</script>
+<style>
+  /* Custom Document Styles to override Tailwind Prose */
+  .prose {
+    font-family: Verdana, sans-serif !important;
+    font-size: 10pt !important;
+    color: #000000 !important;
+    max-width: none !important; /* Tailwind prose has a max-width, we handle it in our layout */
+  }
+  
+  .prose h1 {
+    font-size: 12pt !important;
+    font-weight: bold !important;
+    color: #2a4879 !important;
+    /* Adjust margins to prevent prose defaults from being too large */
+    margin-top: 1.2em !important;
+    margin-bottom: 0.6em !important;
+  }
+  
+  .prose h2 {
+    font-size: 12pt !important;
+    font-weight: bold !important;
+    color: #5a80b8 !important;
+    margin-top: 1.2em !important;
+    margin-bottom: 0.6em !important;
+  }
+  
+  .prose h3 {
+    font-size: 11pt !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+    margin-top: 1.2em !important;
+    margin-bottom: 0.6em !important;
+  }
+
+  /* Ensure paragraphs (which can be divs), and other elements have consistent spacing */
+  .prose p, .prose div, .prose ul, .prose ol {
+    margin-top: 0.5em !important;
+    margin-bottom: 0.5em !important;
+  }
+</style>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
